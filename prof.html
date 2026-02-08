@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        background: #f7efe5;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #5a3e36;
+    }
+
+    .card {
+        position: relative;
+        background: #fffaf5;
+        padding: 30px;
+        border-radius: 16px;
+        max-width: 400px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        z-index: 10;
+        text-align: center;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: 20px; }
+    p { line-height: 1.6; margin: 10px 0; }
+    .counter { font-size: 1.2rem; font-weight: bold; margin: 20px 0; }
+    .love { font-size: 1.4rem; margin-top: 20px; font-weight: bold; }
+
+    /* Árbol de fondo */
+    .tree {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 50%;
+        background: url('https://i.ibb.co/7J1ZzZ5/tree.png') no-repeat center bottom;
+        background-size: contain;
+        z-index: 1;
+    }
+
+    /* Hojas en forma de corazón */
+    .leaf {
+        position: absolute;
+        font-size: 16px;
+        color: #ff4d6d;
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Para el amor de mi vida:</h1>
+
+    <p>
+        Si pudiera elegir un lugar donde quedarme,<br>
+        sería siempre a tu lado, mi cachetes ❤️
+    </p>
+
+    <p>
+        No porque todo sea perfecto,<br>
+        sino porque contigo todo tiene sentido.
+    </p>
+
+    <p>Mi amor por ti comenzó hace…</p>
+
+    <div class="counter" id="counter"></div>
+
+    <p>
+        y cada uno ha valido la pena.
+    </p>
+
+    <p>
+        Y lo mejor de todo…<br>
+        es que todavía nos queda toda una vida.
+    </p>
+
+    <div class="love">Kocham Cię 🤍</div>
+</div>
+
+<div class="tree"></div>
+
+<script>
+    // Contador
+    const startDate = new Date("2023-08-06T00:00:00");
+
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("counter").innerHTML =
+            `${days} días · ${hours} horas · ${minutes} minutos · ${seconds} segundos`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Animación de hojas
+    const numLeaves = 30; // cantidad de hojas
+    for(let i = 0; i < numLeaves; i++) {
+        const leaf = document.createElement('div');
+        leaf.classList.add('leaf');
+        leaf.innerHTML = '❤️';
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.fontSize = (10 + Math.random() * 20) + 'px';
+        leaf.style.animationDuration = (5 + Math.random() * 5) + 's';
+        leaf.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(leaf);
+    }
+</script>
+
+</body>
+</html>
