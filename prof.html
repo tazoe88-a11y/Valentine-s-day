@@ -7,6 +7,7 @@
 <style>
     body {
         margin: 0;
+        padding: 0;
         font-family: 'Georgia', serif;
         background: #f7efe5;
         overflow: hidden;
@@ -33,30 +34,28 @@
     .counter { font-size: 1.2rem; font-weight: bold; margin: 20px 0; }
     .love { font-size: 1.4rem; margin-top: 20px; font-weight: bold; }
 
-    /* Árbol de fondo */
-    .tree {
+    /* Corazones flotando */
+    .heart {
         position: absolute;
-        bottom: 0;
-        width: 100%;
-        height: 50%;
-        background: url('https://i.ibb.co/7J1ZzZ5/tree.png') no-repeat center bottom;
-        background-size: contain;
-        z-index: 1;
-    }
-
-    /* Hojas en forma de corazón */
-    .leaf {
-        position: absolute;
-        font-size: 16px;
         color: #ff4d6d;
-        animation-name: fall;
+        font-size: 20px;
+        animation-name: float;
         animation-timing-function: linear;
         animation-iteration-count: infinite;
     }
 
-    @keyframes fall {
-        0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
-        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(0);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-20px) scale(1);
+            opacity: 0;
+        }
     }
 </style>
 </head>
@@ -91,8 +90,6 @@
     <div class="love">Kocham Cię 🤍</div>
 </div>
 
-<div class="tree"></div>
-
 <script>
     // Contador
     const startDate = new Date("2023-08-06T00:00:00");
@@ -113,17 +110,17 @@
     updateCounter();
     setInterval(updateCounter, 1000);
 
-    // Animación de hojas
-    const numLeaves = 30; // cantidad de hojas
-    for(let i = 0; i < numLeaves; i++) {
-        const leaf = document.createElement('div');
-        leaf.classList.add('leaf');
-        leaf.innerHTML = '❤️';
-        leaf.style.left = Math.random() * 100 + 'vw';
-        leaf.style.fontSize = (10 + Math.random() * 20) + 'px';
-        leaf.style.animationDuration = (5 + Math.random() * 5) + 's';
-        leaf.style.animationDelay = Math.random() * 5 + 's';
-        document.body.appendChild(leaf);
+    // Generar corazones flotando
+    const numHearts = 40;
+    for(let i = 0; i < numHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(heart);
     }
 </script>
 
