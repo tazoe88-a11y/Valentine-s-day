@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Georgia', serif;
+        background: #f7efe5;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #5a3e36;
+    }
+
+    .card {
+        position: relative;
+        background: #fffaf5;
+        padding: 30px;
+        border-radius: 16px;
+        max-width: 400px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        z-index: 10;
+        text-align: center;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: 20px; }
+    p { line-height: 1.6; margin: 10px 0; }
+    .counter { font-size: 1.2rem; font-weight: bold; margin: 20px 0; }
+    .love { font-size: 1.4rem; margin-top: 20px; font-weight: bold; }
+
+    /* Corazones flotando */
+    .heart {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation-name: float;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(0);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-20px) scale(1);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Para el amor de mi vida:</h1>
+
+    <p>
+        Si pudiera elegir un lugar donde quedarme,<br>
+        sería siempre a tu lado, mi cachetes ❤️
+    </p>
+
+    <p>
+        No porque todo sea perfecto,<br>
+        sino porque contigo todo tiene sentido.
+    </p>
+
+    <p>Mi amor por ti comenzó hace…</p>
+
+    <div class="counter" id="counter"></div>
+
+    <p>
+        y cada uno ha valido la pena.
+    </p>
+
+    <p>
+        Y lo mejor de todo…<br>
+        es que todavía nos queda toda una vida.
+    </p>
+
+    <div class="love">Kocham Cię 🤍</div>
+</div>
+
+<script>
+    // Contador
+    const startDate = new Date("2023-08-06T00:00:00");
+
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("counter").innerHTML =
+            `${days} días · ${hours} horas · ${minutes} minutos · ${seconds} segundos`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Generar corazones flotando
+    const numHearts = 40;
+    for(let i = 0; i < numHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
